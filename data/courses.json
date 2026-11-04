@@ -273,7 +273,7 @@
       "startDate": "2026-10-06",
       "examDate": "2026-12-15",
       "totalChapters": 6,
-      "completedChapters": 1,
+      "completedChapters": 0,
       "hasExercises": true,
       "exerciseMode": "numbers",
       "totalExercises": 0,
@@ -286,9 +286,7 @@
       "weeklyLogs": [],
       "chapterSchedule": [],
       "completedChaptersList": [],
-      "attendedChaptersList": [
-        2
-      ],
+      "attendedChaptersList": [],
       "completedExercisesList": [],
       "attendedExercisesList": [],
       "isLanguageCourse": true
