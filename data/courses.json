@@ -344,11 +344,10 @@
       "completedChaptersList": [
         1,
         2,
-        4
+        4,
+        7
       ],
-      "attendedChaptersList": [
-        6
-      ],
+      "attendedChaptersList": [],
       "completedExercisesList": [],
       "attendedExercisesList": [],
       "isLanguageCourse": true,
