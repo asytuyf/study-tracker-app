@@ -343,10 +343,11 @@
       "chapterSchedule": [],
       "completedChaptersList": [
         1,
-        2,
-        5
+        2
       ],
-      "attendedChaptersList": [],
+      "attendedChaptersList": [
+        6
+      ],
       "completedExercisesList": [],
       "attendedExercisesList": [],
       "isLanguageCourse": true,
