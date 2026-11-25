@@ -289,7 +289,8 @@
       "attendedChaptersList": [],
       "completedExercisesList": [],
       "attendedExercisesList": [],
-      "isLanguageCourse": true
+      "isLanguageCourse": true,
+      "archived": true
     },
     {
       "name": "Introduction to Data Science for Actuaries",
@@ -320,7 +321,8 @@
           "name": "Ask about project form asap",
           "completed": false
         }
-      ]
+      ],
+      "archived": true
     },
     {
       "name": "Chinese A1.1",
