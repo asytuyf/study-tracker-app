@@ -264,7 +264,8 @@
       "attendedChaptersList": [],
       "completedExercisesList": [],
       "attendedExercisesList": [],
-      "isLanguageCourse": true
+      "isLanguageCourse": true,
+      "archived": true
     },
     {
       "name": "Nederlandse taal en cultuur – Dutch language and culture",
