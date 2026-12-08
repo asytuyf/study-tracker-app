@@ -347,11 +347,10 @@
         2,
         4,
         7,
-        10
-      ],
-      "attendedChaptersList": [
+        10,
         11
       ],
+      "attendedChaptersList": [],
       "completedExercisesList": [],
       "attendedExercisesList": [],
       "isLanguageCourse": true,
