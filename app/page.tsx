@@ -152,7 +152,7 @@ export default function Home() {
         <div className="max-w-4xl mx-auto px-6">
 
           {/* ── Exams ── */}
-          <ExamCalendar courses={activeCourses} isAdmin={isAdmin} />
+          <ExamCalendar courses={activeCourses} planTasks={planTasks} isAdmin={isAdmin} />
 
           {/* ── Courses ── */}
           <div className="mb-6 flex items-center justify-between">

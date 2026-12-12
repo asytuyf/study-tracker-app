@@ -7,8 +7,8 @@
       "examDate": "2027-01-21",
       "examStartTime": "14:00",
       "examEndTime": "16:36",
-      "examRules": "Grading: 100% final exam, unless you asked for your midterm to count (then 30% midterm + 70% final)\nCheat sheet: up to 6 A4 sheets of your own notes, theory and formulas only\nCounts as cheating: solved exercises, true/false statements, or step-by-step methods for an exercise type\nAllowed: recapping an algorithm like Gram–Schmidt, and short examples without calculations\nAI-made notes (e.g. NotebookLM): you're accountable for every line on your cheat sheet\nNo calculators or devices: a smartwatch, even unused, counts as cheating\nPen: black or blue only. No pencil, erasable pen or correction fluid; cross mistakes out\nHand in: every sheet, drafts included, with your name and surname on each",
-      "examTips": "Midterm: want it to count? Email Prof. Perucca and the SPA now and ask, it's worth 30%\nGeneral linear transformations (slides 11–13) are definitely in the exam\nExpect 2×2 matrix questions that chain several chapters (like HW 12 Ex 5)\nNo calculator, so the numbers are meant to stay simple: if they get ugly, recheck your last step\nIf a calculation gets impossible, leaving the answer as an abstract equation still counts\nDrafts: only for computations and checks. Write the solution straight onto the exam paper\nMock exams: the 2024 mock (with solutions), then the 2023 and 2025 midterms\nStuck on a concept? 3Blue1Brown's Essence of Linear Algebra, or the course book (Anton & Rorres)",
+      "examRules": "Grading: 100% final exam, unless you asked for your midterm to count (then 30% midterm + 70% final)\nCheat sheet: up to 6 A4 sheets of your own notes, theory and formulas only\nCounts as cheating: solved exercises, true/false statements, or a step-by-step recipe that solves every exercise of a type\nAllowed: theory recaps (e.g. the Gram–Schmidt algorithm itself) and a few small examples without calculations\nAI-made notes (e.g. NotebookLM): you're accountable for every line on your cheat sheet\nNo calculators or devices: a smartwatch, even unused, counts as cheating\nPen: black or blue only. No pencil, erasable pen or correction fluid; cross mistakes out\nHand in: every sheet, drafts included, with your name and surname on each",
+      "examTips": "General linear transformations (slides 11–13) are definitely in the exam\nExpect 2×2 matrix questions that chain several chapters (like HW 12 Ex 5)\nNo calculator, so the numbers are meant to stay simple: if they get ugly, recheck your last step\nIf a calculation gets impossible, leaving the answer as an abstract equation still counts\nDrafts: only for computations and checks. Write the solution straight onto the exam paper\nMock exams: the 2024 mock (with solutions), then the 2023 and 2025 midterms\nStuck on a concept? 3Blue1Brown's Essence of Linear Algebra, or the course book (Anton & Rorres)",
       "totalChapters": 13,
       "completedChapters": 0,
       "id": "934da421-d4ab-4b28-9d4b-4207e05f4dee",
@@ -37,7 +37,7 @@
       "examDate": "2027-01-12",
       "examStartTime": "10:00",
       "examEndTime": "12:36",
-      "examRules": "Closed book: no notes, cheat sheet or other material of any kind\nFormat: combined exam. Part 1 = Ch 1–7 (regular languages), Part 2 = Ch 8–9 (context-free languages, Turing machines)\nHomework: write \"Graded Homeworks, Summer 2023\" on page 1 so your old homework counts 20% (exam 80%)\nChoice: write \"combined exam\" (or \"end-term exam\") at the top of your answer sheet and on the attendance form. No switching once it starts\nEnd-term only: just Part 2, allowed only if you passed Part 1 or the midterm on your last attempt (that grade then counts 50%)\nTo confirm: these rules come from the summer 2026 Moodle page, and the January exam has a new examiner",
+      "examRules": "Closed book: no notes, cheat sheet or other material of any kind\nFormat: combined exam. Part 1 = Ch 1–7 (regular languages), Part 2 = Ch 8–9 (context-free languages, Turing machines)\nHomework: write \"Graded Homeworks, Summer 2023\" on page 1 (check the year), so your old homework counts 20% (exam 80%)\nMark it: write \"combined exam\" at the top of your answer sheet and on the attendance form\nTo confirm: these rules come from the summer 2026 Moodle page, and the January exam has a new examiner",
       "examTips": "Target: with your homework counting, about 9.1/20 on the exam is enough to pass\nCFG → CNF is guaranteed: easy points if you've drilled it (HW 10)\nConversions are near-guaranteed points: NFA → DFA, RE ↔ NFA, DFA → GNFA → RE, CFG → PDA. Drill them with your \"guaranteed algorithms\" flashcards\nPumping lemmas: expect to prove that a language is not regular or not context-free\nMemorise: the formal definitions of DFA, NFA, CFG, PDA and TM, since nothing is allowed on the desk\nProofs: reuse the templates from the practicals\nPractice tools: jflap.org (draw DFAs, test CFGs) and automatatutor.com\nMock exams: 2024 final (1st call), 2020 final, then your predicted 2026 exam",
       "totalChapters": 9,
       "completedChapters": 0,
@@ -700,6 +700,107 @@
           "id": "b80d532a-e3ff-40db-9aa3-97f5a38c29d9",
           "text": "Histogram & correct scatter plot",
           "done": true
+        }
+      ]
+    },
+    {
+      "id": "adecb293-c061-45a1-90eb-cb6bfa0f7665",
+      "text": "Check old TCS homework: which year + grades",
+      "done": false,
+      "courseIds": [
+        "f3be84a4-c578-42e7-b59b-839fc9ddb8a6"
+      ],
+      "weekDate": "2026-12-14",
+      "taskType": "deadline",
+      "deadline": "2026-12-14",
+      "description": "Your homework counts 20% only if page 1 of your exam says \"Graded Homeworks, Summer YEAR\", so you need the exact year. Your notes say 2022-23, which would be Summer 2023.\n\nLook in the old Moodle course or your uni emails. Keep the grades off this site: it's public.",
+      "subtasks": [
+        {
+          "id": "b0411c6c-9cce-4128-80e1-9064d60b58b1",
+          "text": "Year your homework was graded",
+          "done": false
+        },
+        {
+          "id": "12979b81-96d8-4aba-9bfa-a379be35fef2",
+          "text": "Your homework grades",
+          "done": false
+        },
+        {
+          "id": "e4b8f9ae-3318-4637-b958-e24bf1b245e4",
+          "text": "Old email where they agreed to count it (if any)",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "3bd96a7a-a4b7-4981-9d32-8ac1c42fd917",
+      "text": "Email the TCS examiner: exam format + homework",
+      "done": false,
+      "courseIds": [
+        "f3be84a4-c578-42e7-b59b-839fc9ddb8a6"
+      ],
+      "weekDate": "2026-12-14",
+      "taskType": "deadline",
+      "deadline": "2026-12-15",
+      "description": "Subject: TCS1 retake on 12 January: exam format and graded homework\n\nDear Professor Mureau,\n\nI am a BICS student retaking Theoretical Computer Science 1 (F1_BAINFOR-11), and the exam schedule lists you as the examiner for the exam on Tuesday 12 January. Could you confirm two points so I can prepare properly?\n\n1. Will the exam follow the \"TCS1 Examination Rules 2026\" on Moodle, i.e. a closed-book combined exam with Part 1 on Chapters 1–7 and Part 2 on Chapters 8–9?\n\n2. My homework was graded when I took the course in Summer [YEAR]. The rules count graded homework from earlier editions at 20%. Does this still apply, and should I write \"Graded Homeworks, Summer [YEAR]\" on the first page of my exam? [Optional: This was agreed with me by email in [YEAR], and I can forward that email.]\n\nThank you in advance for your help.\n\nBest regards,\n[Your name]\n[Student ID]",
+      "subtasks": [
+        {
+          "id": "705d078e-86ed-4e4e-b217-f1b2eca3face",
+          "text": "Fill in the [brackets]",
+          "done": false
+        },
+        {
+          "id": "06fe6c65-3b77-4d92-be8d-7f61790fd897",
+          "text": "Send it to Guilhelm Mureau (examiner on the January schedule)",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "930d961c-ddef-44d1-8f40-87104f1add0a",
+      "text": "Check LA2 midterm: which semester + grade",
+      "done": false,
+      "courseIds": [
+        "934da421-d4ab-4b28-9d4b-4207e05f4dee"
+      ],
+      "weekDate": "2026-12-14",
+      "taskType": "deadline",
+      "deadline": "2026-12-14",
+      "description": "Needed for the email to Prof. Perucca. Look in the old Moodle course or your uni emails. Keep the grade off this site: it's public.",
+      "subtasks": [
+        {
+          "id": "f211e192-0609-4595-9fd9-442f4823e501",
+          "text": "Semester you took the midterm",
+          "done": false
+        },
+        {
+          "id": "674f0b4d-81c9-4a17-9f56-76fd1011d046",
+          "text": "Your midterm grade",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "24409aab-cb6e-451d-86e9-799014e02ba5",
+      "text": "Email Prof. Perucca + SPA: count my midterm",
+      "done": false,
+      "courseIds": [
+        "934da421-d4ab-4b28-9d4b-4207e05f4dee"
+      ],
+      "weekDate": "2026-12-14",
+      "taskType": "deadline",
+      "deadline": "2026-12-15",
+      "description": "Subject: LA2 retake on 21 January: counting my midterm grade\n\nDear Professor Perucca,\n\nI am retaking Linear Algebra 2 (F1_BAINFOR-14) in the exam on Thursday 21 January. I took the midterm in [SEMESTER YEAR] and would like my midterm grade to count (30% midterm, 70% final exam), as the rules for retaking students allow. I understand this choice was meant to be made at the start of the semester, and I apologise for asking late. Would it still be possible?\n\nI also have a question about the notes: the course description mentions 6 pages, while Moodle says up to 6 A4 sheets. May I write on both sides of the sheets?\n\nThank you for your help.\n\nBest regards,\n[Your name]\n[Student ID]",
+      "subtasks": [
+        {
+          "id": "0d05835d-e0d7-4635-841d-bcdcea545f92",
+          "text": "Fill in the [brackets]",
+          "done": false
+        },
+        {
+          "id": "b45955fd-fcf0-4324-930b-3a0e6ea4058a",
+          "text": "Send it to Antonella Perucca, cc the SPA",
+          "done": false
         }
       ]
     }

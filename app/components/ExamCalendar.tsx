@@ -1,13 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { Course } from "../types";
+import Link from "next/link";
+import { Course, WeeklyPlanTask } from "../types";
 import { getDaysUntil } from "../hooks/useCourses";
 
 interface ExamCalendarProps {
     courses: Course[];
+    planTasks?: WeeklyPlanTask[];
     isAdmin?: boolean;
 }
+
+// How many of a course's open deadline tasks to list in its exam card
+const MAX_TODOS_SHOWN = 3;
 
 // Same for every exam, so kept here rather than per course
 const EXAM_DAY_CHECKLIST = [
@@ -97,7 +102,7 @@ function getLeftLabel(course: Course): string {
     return chaptersLeft + sheetsLeft === 0 ? "All done ✓" : `${parts.join(" · ")} left`;
 }
 
-export default function ExamCalendar({ courses, isAdmin = false }: ExamCalendarProps) {
+export default function ExamCalendar({ courses, planTasks = [], isAdmin = false }: ExamCalendarProps) {
     const [openTips, setOpenTips] = useState<Record<string, boolean>>({});
 
     const exams = courses
@@ -194,6 +199,10 @@ export default function ExamCalendar({ courses, isAdmin = false }: ExamCalendarP
                         const daysLeft = getDaysUntil(c.examDate);
                         const rules = parseLines(c.examRules);
                         const tips = parseLines(c.examTips);
+                        // Open deadline tasks from the plan for this course, soonest first
+                        const todos = planTasks
+                            .filter((t) => t.taskType === "deadline" && !t.done && t.courseIds?.includes(c.id))
+                            .sort((a, b) => (a.deadline || "9999").localeCompare(b.deadline || "9999"));
                         // The next exam's tips start open; the rest stay folded until tapped
                         const tipsOpen = openTips[c.id] ?? c.id === nextExam.id;
                         const time = c.examStartTime
@@ -246,6 +255,37 @@ export default function ExamCalendar({ courses, isAdmin = false }: ExamCalendarP
                                         </div>
                                     </div>
                                 </div>
+
+                                {/* To-dos for this exam, managed on the plan page */}
+                                {todos.length > 0 && (
+                                    <Link href="/plan" className="mt-3 block pt-3 border-t border-white/5 group/todo">
+                                        <p className="flex items-center justify-between text-[10px] font-black uppercase tracking-widest text-cyan-400">
+                                            <span>To do · {todos.length}</span>
+                                            <span className="normal-case tracking-normal font-bold text-zinc-500 group-hover/todo:text-cyan-300 transition-colors">
+                                                Open plan →
+                                            </span>
+                                        </p>
+                                        <ul className="mt-2 space-y-1.5">
+                                            {todos.slice(0, MAX_TODOS_SHOWN).map((t) => {
+                                                const dueIn = t.deadline ? getDaysUntil(t.deadline) : null;
+                                                return (
+                                                    <li key={t.id} className="flex items-start gap-2 text-xs text-zinc-300 leading-snug">
+                                                        <span className="mt-0.5 w-3 h-3 shrink-0 rounded border border-zinc-600" />
+                                                        <span className="min-w-0 flex-1 break-words">{t.text}</span>
+                                                        {t.deadline && (
+                                                            <span className={`shrink-0 text-[10px] font-bold ${dueIn !== null && dueIn <= 3 ? "text-red-400" : "text-cyan-400"}`}>
+                                                                {parseLocalDate(t.deadline).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                                                            </span>
+                                                        )}
+                                                    </li>
+                                                );
+                                            })}
+                                            {todos.length > MAX_TODOS_SHOWN && (
+                                                <li className="pl-5 text-[10px] text-zinc-500">+{todos.length - MAX_TODOS_SHOWN} more</li>
+                                            )}
+                                        </ul>
+                                    </Link>
+                                )}
 
                                 {/* Official rules: always visible, they decide the grade */}
                                 {rules.length > 0 && (

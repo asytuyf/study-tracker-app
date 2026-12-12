@@ -72,6 +72,19 @@ export default function PlanTaskCard({
         setEditingDesc(false);
     };
 
+    // One tap to copy the description, e.g. an email draft to paste into the mail app
+    const [copied, setCopied] = useState(false);
+    const handleCopyDesc = async () => {
+        if (!task.description) return;
+        try {
+            await navigator.clipboard.writeText(task.description);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        } catch {
+            // Clipboard blocked by the browser: the text can still be selected by hand
+        }
+    };
+
     const subtasks = task.subtasks || [];
     const hasSubtasks = subtasks.length > 0;
     const doneSubtasks = subtasks.filter(st => st.done).length;
@@ -221,12 +234,20 @@ export default function PlanTaskCard({
                     <div>
                         <div className="flex items-center justify-between mb-2">
                             <h4 className="text-[10px] font-black uppercase tracking-widest text-zinc-500">Description</h4>
-                            {isAdmin && !editingDesc && (
-                                <button
-                                    onClick={() => { setDescInput(task.description || ""); setEditingDesc(true); }}
-                                    className="text-[10px] text-blue-400 hover:text-blue-300 transition-colors"
-                                >Edit</button>
-                            )}
+                            <div className="flex items-center gap-3">
+                                {task.description && !editingDesc && (
+                                    <button
+                                        onClick={handleCopyDesc}
+                                        className={`text-[10px] transition-colors ${copied ? "text-emerald-400" : "text-zinc-400 hover:text-white"}`}
+                                    >{copied ? "Copied ✓" : "Copy"}</button>
+                                )}
+                                {isAdmin && !editingDesc && (
+                                    <button
+                                        onClick={() => { setDescInput(task.description || ""); setEditingDesc(true); }}
+                                        className="text-[10px] text-blue-400 hover:text-blue-300 transition-colors"
+                                    >Edit</button>
+                                )}
+                            </div>
                         </div>
 
                         {editingDesc ? (
