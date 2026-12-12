@@ -56,6 +56,14 @@ export interface Course {
   id: string;
   name: string;
   examDate: string;
+  // Exam sitting shown in the exam calendar — your own time & room, which can differ from the official timetable
+  examStartTime?: string; // "HH:MM"
+  examEndTime?: string;   // "HH:MM"
+  examRoom?: string;
+  // Official exam modalities (grading, allowed material, must-dos), one per line
+  examRules?: string;
+  // Exam tips & tricks, one per line
+  examTips?: string;
   totalChapters: number;
   completedChapters: number;
   completedChaptersList?: number[];

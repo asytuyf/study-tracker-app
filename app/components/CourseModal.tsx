@@ -16,6 +16,11 @@ export default function CourseModal({ course, onSave, onClose }: CourseModalProp
     );
     const [startDate, setStartDate] = useState(course?.startDate || "");
     const [examDate, setExamDate] = useState(course?.examDate || "");
+    const [examStartTime, setExamStartTime] = useState(course?.examStartTime || "");
+    const [examEndTime, setExamEndTime] = useState(course?.examEndTime || "");
+    const [examRoom, setExamRoom] = useState(course?.examRoom || "");
+    const [examRules, setExamRules] = useState(course?.examRules || "");
+    const [examTips, setExamTips] = useState(course?.examTips || "");
     const [itemType, setItemType] = useState<"course" | "project">(
         course?.itemType || "course"
     );
@@ -78,6 +83,12 @@ export default function CourseModal({ course, onSave, onClose }: CourseModalProp
             courseType,
             startDate,
             examDate,
+            // Exam details are only shown (and only editable) for courses
+            examStartTime: itemType === "course" ? examStartTime || undefined : undefined,
+            examEndTime: itemType === "course" ? examEndTime || undefined : undefined,
+            examRoom: itemType === "course" ? examRoom.trim() || undefined : undefined,
+            examRules: itemType === "course" ? examRules.trim() || undefined : undefined,
+            examTips: itemType === "course" ? examTips.trim() || undefined : undefined,
             totalChapters: parseInt(totalChapters) || 0,
             completedChapters: parseInt(completedChapters) || 0,
             hasExercises,
@@ -234,6 +245,66 @@ export default function CourseModal({ course, onSave, onClose }: CourseModalProp
                             />
                         </div>
                     </div>
+
+                    {/* Exam details — shown in the exam calendar */}
+                    {itemType === "course" && (
+                        <div className="bg-zinc-800/50 p-4 rounded-xl border border-zinc-700/50 space-y-3">
+                            <div>
+                                <h3 className="text-sm font-bold text-zinc-300">Exam Details</h3>
+                                <p className="text-[11px] text-zinc-500 leading-tight">Your own time & room, the official rules and your tips, shown in the exam calendar</p>
+                            </div>
+                            <div className="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label className="block text-xs text-zinc-400 mb-1.5">Start</label>
+                                    <input
+                                        type="time"
+                                        value={examStartTime}
+                                        onChange={(e) => setExamStartTime(e.target.value)}
+                                        className="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm focus:outline-none focus:border-blue-500 transition-colors [color-scheme:dark]"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-xs text-zinc-400 mb-1.5">End</label>
+                                    <input
+                                        type="time"
+                                        value={examEndTime}
+                                        onChange={(e) => setExamEndTime(e.target.value)}
+                                        className="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm focus:outline-none focus:border-blue-500 transition-colors [color-scheme:dark]"
+                                    />
+                                </div>
+                            </div>
+                            <div>
+                                <label className="block text-xs text-zinc-400 mb-1.5">Room</label>
+                                <input
+                                    type="text"
+                                    value={examRoom}
+                                    onChange={(e) => setExamRoom(e.target.value)}
+                                    placeholder="e.g., MSA 4.530"
+                                    className="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-blue-500 transition-colors"
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-xs text-zinc-400 mb-1.5">Modalities (one per line)</label>
+                                <textarea
+                                    value={examRules}
+                                    onChange={(e) => setExamRules(e.target.value)}
+                                    placeholder="e.g., Notes: up to 6 A4 sheets&#10;No calculators"
+                                    rows={4}
+                                    className="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-blue-500 transition-colors resize-y"
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-xs text-zinc-400 mb-1.5">Tips & Tricks (one per line)</label>
+                                <textarea
+                                    value={examTips}
+                                    onChange={(e) => setExamTips(e.target.value)}
+                                    placeholder="e.g., Bring your cheat sheet&#10;CNF conversion is always asked"
+                                    rows={4}
+                                    className="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-blue-500 transition-colors resize-y"
+                                />
+                            </div>
+                        </div>
+                    )}
 
                     {/* Chapters */}
                     <div className="grid grid-cols-2 gap-3">

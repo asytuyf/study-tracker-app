@@ -12,6 +12,7 @@ import BubbleCluster from "./components/BubbleCluster";
 import AdminButton from "./components/AdminButton";
 import WeeklyAnalysis from "./components/WeeklyAnalysis";
 import ArchivedCourses from "./components/ArchivedCourses";
+import ExamCalendar from "./components/ExamCalendar";
 import Link from "next/link";
 
 // Today's date formatted nicely
@@ -149,6 +150,9 @@ export default function Home() {
         </div>
 
         <div className="max-w-4xl mx-auto px-6">
+
+          {/* ── Exams ── */}
+          <ExamCalendar courses={activeCourses} isAdmin={isAdmin} />
 
           {/* ── Courses ── */}
           <div className="mb-6 flex items-center justify-between">
